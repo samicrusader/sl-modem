@@ -1,3 +1,23 @@
+sl-modem (2.9.11~20110321-13) unstable; urgency=medium
+
+  * sl-modem-daemon.{prerm,postinst}: check for invoke-rc.d using which
+    instead of checking hard coded path
+  * sl-modem-daemon.README.Debian: fix typo
+  * debian/control: add lsb-base (>= 3.0-6) to sl-modem-daemon depends.
+  * Redirect path checks to /dev/null
+  * Update Vcs-* URIs
+  * Updated standards version to 4.2.0
+  * Switch to secure copyright format URL
+  * Update copyright years
+  * Bump compat level to 11
+  * Switch to secure upstream URL
+  * Use DEB_VERSION_UPSTREAM from /usr/share/dpkg/pkg-info.mk instead of
+    parsing dpkg-parsechangelog
+  * No need for priority field in sl-modem-source, implicitly setting it to
+    optional.
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Mon, 06 Aug 2018 17:09:48 +0200
+
 sl-modem (2.9.11~20110321-12) unstable; urgency=medium
 
   * debian/control:
