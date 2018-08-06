@@ -1,8 +1,7 @@
 #!/usr/bin/make -f
+include /usr/share/dpkg/pkg-info.mk
 
 export KVERS
-
-CVERSION := $(shell dpkg-parsechangelog | grep '^Version:' | cut -d' ' -f2 | cut -d- -f1)
 
 %:
 	dh $@ --with dkms
@@ -18,10 +17,10 @@ ifeq (i386,$(shell dpkg-architecture -qDEB_BUILD_ARCH))
 endif
 
 override_dh_auto_install:
-	mkdir -p debian/sl-modem-dkms/usr/src/sl-modem-$(CVERSION)
+	mkdir -p debian/sl-modem-dkms/usr/src/sl-modem-$(DEB_VERSION_UPSTREAM)
 
 	# Copy only the driver source to the proper location
-	tar -c --exclude ".svn" modem/modem_defs.h drivers patches ungrab-winmodem | tar x -C debian/sl-modem-dkms/usr/src/sl-modem-$(CVERSION)
+	tar -c --exclude ".svn" modem/modem_defs.h drivers patches ungrab-winmodem | tar x -C debian/sl-modem-dkms/usr/src/sl-modem-$(DEB_VERSION_UPSTREAM)
 	chmod -R a+r debian/sl-modem-dkms/
 
 override_dh_installchangelogs:
