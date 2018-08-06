@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0
 Upstream-Name: slmodem
 Upstream-Contact: Marvin Stodolsky <marvin.stodolsky@gmail.com>
-Source: http://linmodems.technion.ac.il/packages/smartlink/
+Source: https://linmodems.technion.ac.il/packages/smartlink/
 Comment:
  This package ships two 32-bit binary blobs (modem/dsplibs.o and
  drivers/amrlibs.o) for which no source is provided.  Consequently,
