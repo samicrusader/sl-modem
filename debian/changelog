@@ -1,3 +1,9 @@
+sl-modem (2.9.11~20110321-14) UNRELEASED; urgency=medium
+
+  * d/copyright: Change Format URL to correct one
+
+ -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:40:30 +0200
+
 sl-modem (2.9.11~20110321-13) unstable; urgency=medium
 
   * sl-modem-daemon.{prerm,postinst}: check for invoke-rc.d using which
