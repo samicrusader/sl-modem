@@ -1,9 +1,18 @@
-sl-modem (2.9.11~20110321-14) UNRELEASED; urgency=medium
+sl-modem (2.9.11~20110321-14) unstable; urgency=medium
 
+  [ Ondřej Nový ]
   * d/copyright: Change Format URL to correct one
   * d/changelog: Remove trailing whitespaces
 
- -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:40:30 +0200
+  [ أحمد المحمودي (Ahmed El-Mahmoudy) ]
+  * Remove old transitional sl-modem-source target
+  * Modify support_linux3.diff patch to support linux >3.
+    Thanks to Ben Hutchings <ben@decadent.org.uk> (Closes: #916034)
+  * Update standards version to 4.3.0, no changes needed
+  * debian/control, debian/changelog: Remove empty lines
+  * Bumped compat level to 12
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Wed, 02 Jan 2019 05:49:08 +0100
 
 sl-modem (2.9.11~20110321-13) unstable; urgency=medium
 
