@@ -46,4 +46,3 @@ Description: SmartLink software modem daemon
  data/Internet connection, or the SmartLink kernel driver which is
  provided by separate packages which you can build using the source from
  the sl-modem-dkms package.
-

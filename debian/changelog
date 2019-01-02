@@ -966,4 +966,3 @@ sl-modem (2.7.10-1) unstable; urgency=low
     the main object is closed-source and compiled without devfs support
 
  -- Eduard Bloch <blade@debian.org>  Sun, 21 Mar 2003 14:37:46 +0100
-
