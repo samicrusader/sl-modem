@@ -14,3 +14,4 @@ arch64.diff
 use_CPPFLAGS.diff
 remove__devinitdata.diff
 fix_perms.diff
+fix-glibc-2.28-ftbfs.diff
