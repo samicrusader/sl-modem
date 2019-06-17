@@ -1,3 +1,13 @@
+sl-modem (2.9.11~20110321-16) unstable; urgency=medium
+
+  * Add fix-linux-5.0-ftbfs.diff patch from Ubuntu to fix FTBFS with Limux 5.0.
+    Thanks to Seth Forshee <seth.forshee@canonical.com> (LP: #1818833)
+  * Fix array overrun of st7554_table in st7554_open
+    - fixes array bounds checking error of an index into the table.
+    Thanks to Colin Ian King <colin.king@canonical.com> (LP: #1832718)
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Mon, 17 Jun 2019 03:39:06 +0200
+
 sl-modem (2.9.11~20110321-15) unstable; urgency=medium
 
   * Add fix-glibc-2.28-ftbfs.diff patch to fix FTBFS with glibc 2.28.
