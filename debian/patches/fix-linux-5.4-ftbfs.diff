@@ -1,0 +1,26 @@
+Description: Fix FTBFS with kernel 5.4
+Author: Paolo Pisati <paolo.pisati@canonical.com>
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/1848591
+
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -135,7 +135,7 @@
+ all:
+       @echo " obj-m=$(obj-m)"
+       @echo " slamr-objs=$(slamr-objs)"
+-      $(MAKE) modules -C $(KERNEL_DIR) SUBDIRS=$(shell pwd)
++      $(MAKE) modules -C $(KERNEL_DIR) M=$(shell pwd)
+       @echo " finished all:"
+
+ install:
+--- a/ungrab-winmodem/Makefile
++++ b/ungrab-winmodem/Makefile
+@@ -7,7 +7,7 @@
+
+
+ all:
+-      $(MAKE) modules -C $(KERNEL_DIR) SUBDIRS=$(shell pwd)
++      $(MAKE) modules -C $(KERNEL_DIR) M=$(shell pwd)
+
+ clean:
+       $(RM) *.o *.ko *.mod.* .*.cmd *~
