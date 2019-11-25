@@ -2,25 +2,29 @@ Description: Fix FTBFS with kernel 5.4
 Author: Paolo Pisati <paolo.pisati@canonical.com>
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/1848591
 
---- a/drivers/Makefile
-+++ b/drivers/Makefile
+Index: sl-modem/drivers/Makefile
+===================================================================
+--- sl-modem.orig/drivers/Makefile	2019-11-25 04:01:12.874079545 +0100
++++ sl-modem/drivers/Makefile	2019-11-25 04:06:45.455408863 +0100
 @@ -135,7 +135,7 @@
  all:
-       @echo " obj-m=$(obj-m)"
-       @echo " slamr-objs=$(slamr-objs)"
--      $(MAKE) modules -C $(KERNEL_DIR) SUBDIRS=$(shell pwd)
-+      $(MAKE) modules -C $(KERNEL_DIR) M=$(shell pwd)
-       @echo " finished all:"
-
+ 	@echo "	obj-m=$(obj-m)"
+ 	@echo "	slamr-objs=$(slamr-objs)" 
+-	$(MAKE) modules -C $(KERNEL_DIR) SUBDIRS=$(shell pwd)
++	$(MAKE) modules -C $(KERNEL_DIR) M=$(shell pwd)
+ 	@echo "	finished all:"
+ 
  install:
---- a/ungrab-winmodem/Makefile
-+++ b/ungrab-winmodem/Makefile
+Index: sl-modem/ungrab-winmodem/Makefile
+===================================================================
+--- sl-modem.orig/ungrab-winmodem/Makefile	2019-11-25 04:01:12.874079545 +0100
++++ sl-modem/ungrab-winmodem/Makefile	2019-11-25 04:06:20.299308315 +0100
 @@ -7,7 +7,7 @@
-
-
+ 
+ 
  all:
--      $(MAKE) modules -C $(KERNEL_DIR) SUBDIRS=$(shell pwd)
-+      $(MAKE) modules -C $(KERNEL_DIR) M=$(shell pwd)
-
+-	$(MAKE) modules -C $(KERNEL_DIR) SUBDIRS=$(shell pwd)
++	$(MAKE) modules -C $(KERNEL_DIR) M=$(shell pwd)
+ 
  clean:
-       $(RM) *.o *.ko *.mod.* .*.cmd *~
+ 	$(RM) *.o *.ko *.mod.* .*.cmd *~
