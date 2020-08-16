@@ -3,7 +3,7 @@ Section: non-free/misc
 Priority: optional
 Maintainer: أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>
 Uploaders: Maurizio Avogadro <mavoga@gmail.com>, Rolf Leggewie <foss@rolf.leggewie.biz>
-Build-Depends: debhelper (>= 12), bzip2, libasound2-dev (>> 1.0.6), po-debconf, execstack, dkms (>= 2.1.1.2-1~)
+Build-Depends: debhelper-compat (= 12), bzip2, libasound2-dev (>> 1.0.6), po-debconf, execstack, dkms (>= 2.1.1.2-1~)
 Standards-Version: 4.3.0
 Homepage: https://linmodems.technion.ac.il/packages/smartlink/
 Vcs-Git: https://salsa.debian.org/debian/sl-modem.git
