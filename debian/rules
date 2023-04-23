@@ -4,7 +4,7 @@ include /usr/share/dpkg/pkg-info.mk
 export KVERS
 
 %:
-	dh $@ --with dkms
+	dh $@
 
 override_dh_auto_build:
 ifeq (i386,$(shell dpkg-architecture -qDEB_BUILD_ARCH))
