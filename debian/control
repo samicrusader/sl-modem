@@ -3,7 +3,7 @@ Section: non-free/misc
 Priority: optional
 Maintainer: أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>
 Uploaders: Maurizio Avogadro <mavoga@gmail.com>, Rolf Leggewie <foss@rolf.leggewie.biz>
-Build-Depends: debhelper-compat (= 13), bzip2, libasound2-dev (>> 1.0.6), po-debconf, execstack, dh-sequence-dkms
+Build-Depends: debhelper-compat (= 13), bzip2, libasound2-dev (>> 1.0.6), po-debconf, dh-sequence-dkms
 Testsuite: autopkgtest-pkg-dkms
 Standards-Version: 4.6.2
 Homepage: https://linmodems.technion.ac.il/packages/smartlink/

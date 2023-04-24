@@ -8,9 +8,12 @@ export KVERS
 
 override_dh_auto_build:
 ifeq (i386,$(shell dpkg-architecture -qDEB_HOST_ARCH))
-	$(MAKE) SUPPORT_ALSA=1
 	# Mark slmodemd as not requiring executable stack (LP: #537650)
-	PATH=/usr/sbin:/sbin:$$PATH execstack -c modem/slmodemd
+	objcopy modem/dsplibs.o modem/dsplibs.o.new \
+		--set-section-flags ".note.GNU-stack"=contents,readonly
+	mv modem/dsplibs.o.new modem/dsplibs.o
+
+	$(MAKE) SUPPORT_ALSA=1
 
 	# Make 15sl-modem-daemon executable before install:
 	chmod +x debian/15sl-modem-daemon
