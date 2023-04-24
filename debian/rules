@@ -7,7 +7,7 @@ export KVERS
 	dh $@
 
 override_dh_auto_build:
-ifeq (i386,$(shell dpkg-architecture -qDEB_BUILD_ARCH))
+ifeq (i386,$(shell dpkg-architecture -qDEB_HOST_ARCH))
 	$(MAKE) SUPPORT_ALSA=1
 	# Mark slmodemd as not requiring executable stack (LP: #537650)
 	PATH=/usr/sbin:/sbin:$$PATH execstack -c modem/slmodemd
