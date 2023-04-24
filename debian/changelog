@@ -1,11 +1,37 @@
-sl-modem (2.9.11~20110321-17) UNRELEASED; urgency=low
+sl-modem (2.9.11~20110321-17~1.gbpf223f3) UNRELEASED; urgency=low
 
+  ** SNAPSHOT build @f223f34cf0460f49e80d2f740ecdc76fc230f2e6 **
+
+  [ Debian Janitor ]
   * Set debhelper-compat version in Build-Depends.
   * Fix day-of-week for changelog entries 2.9.11~20080817-2, 2.9.11~20080817-1,
     2.7.10-1.
-  * Update standards version to 4.4.1, no changes needed.
 
- -- Debian Janitor <janitor@jelmer.uk>  Sun, 16 Aug 2020 04:53:17 -0000
+  [ أحمد المحمودي (Ahmed El-Mahmoudy) ]
+  * Update standards version to 4.6.2
+  * d/control:
+    + Bump to debhelper 13
+    + Switch to dh-sequence-dkms in build deps. (Closes: #1027887)
+    + Add Testsuite: autopkgtest-pkg-dkms
+      Thanks to Andreas Beckmann <anbe@debian.org>
+    + Drop execstack from build deps (Closes: #982685)
+  * d/rules:
+    + Drop --with dkms
+      Thanks to Andreas Beckmann <anbe@debian.org>
+    + Use DEB_HOST_ARCH in debian/rules instead of the incorrect 
+      DEB_BUILD_ARCH.
+      Thanks to Steve Langasek <steve.langasek@ubuntu.com>
+    + Use objcopy instead of execstack to set the no-executable-stack state on 
+      the daemon's closed-source binary on i386.
+      Thanks to Steve Langasek <steve.langasek@ubuntu.com>
+    + Make the package cross-buildable.
+      Thanks to Steve Langasek <steve.langasek@ubuntu.com>
+    * d/sl-modem-dkms.dkms: Fix "dkms: line 80: cd: too many arguments"
+      New dkms appends CC= variable to the MAKE[0] command, which this package 
+      treats like an arbitrary shell command. .
+      Thanks to Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Mon, 24 Apr 2023 02:33:11 +0200
 
 sl-modem (2.9.11~20110321-16) unstable; urgency=medium
 
