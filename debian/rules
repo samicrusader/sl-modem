@@ -1,6 +1,14 @@
 #!/usr/bin/make -f
 include /usr/share/dpkg/pkg-info.mk
 
+DEB_HOST_ARCH     ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+DEB_BUILD_ARCH    ?= $(shell dpkg-architecture -qDEB_BUILD_ARCH)
+DEB_HOST_GNU_TYPE ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
+
+ifneq ($(DEB_HOST_ARCH),$(DEB_BUILD_ARCH))
+    CROSSCC=$(DEB_HOST_GNU_TYPE)-
+endif
+
 export KVERS
 
 %:
@@ -13,7 +21,7 @@ ifeq (i386,$(shell dpkg-architecture -qDEB_HOST_ARCH))
 		--set-section-flags ".note.GNU-stack"=contents,readonly
 	mv modem/dsplibs.o.new modem/dsplibs.o
 
-	$(MAKE) SUPPORT_ALSA=1
+	$(MAKE) SUPPORT_ALSA=1 CC=$(CROSSCC)gcc
 
 	# Make 15sl-modem-daemon executable before install:
 	chmod +x debian/15sl-modem-daemon
