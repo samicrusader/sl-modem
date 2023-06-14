@@ -1,0 +1,4 @@
+# The spelling errors are in the upstream binary blob drivers/amrlibs.o, which
+# cannot be fixed as the original author of this binary blob (Smart Link)
+# stopped supporting the software.
+sl-modem-dkms: spelling-error-in-binary * * [*/drivers/amrlibs.o]
