@@ -1,0 +1,7 @@
+# Upstream didn't provide sources for parts of the driver. Instead, a
+# precompiled binary object is provided (probably to protect the
+# Intellectual Property of the vendor)
+source: source-is-missing [drivers/amrlibs.o]
+source: source-is-missing [modem/dsplibs.o]
+source: source-contains-prebuilt-binary [drivers/amrlibs.o]
+source: source-contains-prebuilt-binary [modem/dsplibs.o]
