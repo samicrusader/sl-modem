@@ -1,6 +1,4 @@
-sl-modem (2.9.11~20110321-17~1.gbpf223f3) UNRELEASED; urgency=low
-
-  ** SNAPSHOT build @f223f34cf0460f49e80d2f740ecdc76fc230f2e6 **
+sl-modem (2.9.11~20110321-17) unstable; urgency=low
 
   [ Debian Janitor ]
   * Set debhelper-compat version in Build-Depends.
@@ -15,6 +13,7 @@ sl-modem (2.9.11~20110321-17~1.gbpf223f3) UNRELEASED; urgency=low
     + Add Testsuite: autopkgtest-pkg-dkms
       Thanks to Andreas Beckmann <anbe@debian.org>
     + Drop execstack from build deps (Closes: #982685)
+    + Add Rules-Requires-Root: no
   * d/rules:
     + Drop --with dkms
       Thanks to Andreas Beckmann <anbe@debian.org>
@@ -30,8 +29,10 @@ sl-modem (2.9.11~20110321-17~1.gbpf223f3) UNRELEASED; urgency=low
       New dkms appends CC= variable to the MAKE[0] command, which this package
       treats like an arbitrary shell command. .
       Thanks to Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+  * Add d/sl-modem-dkms.lintian-overrides
+  * Add d/s/lintian-overrides for missing sources of dsplibs.o & amrlibs.o
 
- -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Mon, 24 Apr 2023 02:33:11 +0200
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Fri, 16 Jun 2023 03:53:11 +0200
 
 sl-modem (2.9.11~20110321-16) unstable; urgency=medium
 
