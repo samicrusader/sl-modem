@@ -18,3 +18,4 @@ fix-glibc-2.28-ftbfs.diff
 fix-linux-5.0-ftbfs.diff
 fix-out-of-bounds-read-on-st7554_table.patch
 fix-linux-5.4-ftbfs.diff
+fix-linux-6.4-ftbfs.diff

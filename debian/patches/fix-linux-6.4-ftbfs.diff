@@ -1,0 +1,19 @@
+Description: Fix FTBFS with Linux 6.4
+Author: أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>
+Bug-Debian: https://bugs.debian.org/1039625
+Index: sl-modem/drivers/st7554.c
+===================================================================
+--- sl-modem.orig/drivers/st7554.c	2023-06-28 01:34:37.605266372 +0200
++++ sl-modem/drivers/st7554.c	2023-06-28 01:41:38.363764330 +0200
+@@ -233,7 +233,11 @@
+ #define CLASS_DEVICE_DESTROY(class, dev) class_device_destroy(class, dev)
+ # endif /* LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,25) */
+ #define CLASS_DESTROY(class) class_destroy(class)
++# if LINUX_VERSION_CODE < KERNEL_VERSION(6,4,0)
+ #define CLASS_CREATE(owner, name) class_create(owner, name)
++# else /* LINUX_VERSION_CODE < KERNEL_VERSION(6,4,0) */
++#define CLASS_CREATE(owner, name) class_create(name)
++# endif /* LINUX_VERSION_CODE < KERNEL_VERSION(6,4,0) */
+ static struct class *st7554_class;
+ #endif /* FOUND_CLASS_SIMPLE */
+ 
