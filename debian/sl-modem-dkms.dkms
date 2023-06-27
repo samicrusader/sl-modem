@@ -1,6 +1,7 @@
 PACKAGE_NAME="sl-modem"
 PACKAGE_VERSION="#MODULE_VERSION#"
 CLEAN="make -C drivers clean; make -C ungrab-winmodem clean"
+BUILD_EXCLUSIVE_CONFIG="CONFIG_USB"
 BUILT_MODULE_NAME[0]="slusb"
 BUILT_MODULE_LOCATION[0]="drivers"
 MAKE[0]="cd ${dkms_tree}/sl-modem/#MODULE_VERSION#/build; make -C drivers USB=1 KERNEL_DIR=$kernel_source_dir KERNEL_VER=$kernelver; make -C ungrab-winmodem KERNEL_DIR=$kernel_source_dir KERNEL_VER=$kernelver; cd ..; echo"
