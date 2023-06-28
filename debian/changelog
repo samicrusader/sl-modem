@@ -1,3 +1,15 @@
+sl-modem (2.9.11~20110321-18) unstable; urgency=low
+
+  * d/copyright: update copyright years
+  * d/sl-modem-dkms.dkms: add BUILD_EXCLUSIVE_CONFIG="CONFIG_USB"
+    This is in order to skip building the module for kernels without
+    CONFIG_USB.
+    Thanks to Andreas Beckmann <anbe@debian.org> (Closes: #1039572)
+  * Add fix-linux-6.4-ftbfs.diff patch to fix FTBFS with Linux 6.4.
+    Thanks to Andreas Beckmann <anbe@debian.org> (Closes: #1039625)
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Wed, 28 Jun 2023 02:13:47 +0200
+
 sl-modem (2.9.11~20110321-17) unstable; urgency=low
 
   [ Debian Janitor ]
