@@ -4,3 +4,4 @@ include:
 
 variables:
  RELEASE: 'unstable'
+ SALSA_CI_AUTOPKGTEST_ARGS: '--setup-commands="dpkg --add-architecture i386; apt-get update" --architecture i386'
