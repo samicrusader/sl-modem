@@ -1,3 +1,13 @@
+sl-modem (2.9.11~20110321-19) unstable; urgency=low
+
+  [ Andreas Beckmann ]
+  * Work around missing .amrlibs.o.cmd on i386 (Closes: #1039626)
+
+  [ أحمد المحمودي (Ahmed El-Mahmoudy) ]
+  * Add fix-linux-6.4-semaphore-definition.patch from Ubuntu
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Mon, 10 Jul 2023 22:29:25 +0200
+
 sl-modem (2.9.11~20110321-18) unstable; urgency=low
 
   * d/copyright: update copyright years
