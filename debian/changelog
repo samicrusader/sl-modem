@@ -1,3 +1,11 @@
+sl-modem (2.9.11~20110321-20) unstable; urgency=low
+
+  * Add fix-linux-6.12-ftbfs.patch to fix FTBFS with Linux 6.12
+    (Closes: #1089504)
+  * Bumped standards version to 4.7.0
+
+ -- أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>  Wed, 11 Dec 2024 15:36:12 +0100
+
 sl-modem (2.9.11~20110321-19) unstable; urgency=low
 
   [ Andreas Beckmann ]
