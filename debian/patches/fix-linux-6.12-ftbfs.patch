@@ -1,0 +1,18 @@
+Description: Fix FTBFS with Linux 6.12
+Author: أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>
+Bug-Debian: https://bugs.debian.org/1089504
+Forwarded: no
+Index: sl-modem/drivers/st7554.c
+===================================================================
+--- sl-modem.orig/drivers/st7554.c	2024-12-11 13:42:17.234053185 +0100
++++ sl-modem/drivers/st7554.c	2024-12-11 13:47:23.238013374 +0100
+@@ -1044,7 +1044,9 @@
+ 
+ static struct file_operations st7554_fops = {
+         .owner =   THIS_MODULE,
++#if LINUX_VERSION_CODE <= KERNEL_VERSION(6,12,0)
+         .llseek =  no_llseek,
++#endif
+         .read =    st7554_read,
+         .write =   st7554_write,
+         .poll =    st7554_poll,
