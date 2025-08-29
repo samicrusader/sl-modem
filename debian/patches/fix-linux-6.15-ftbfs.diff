@@ -4,17 +4,19 @@ Bug-Debian: https://bugs.debian.org/1106710
 Index: sl-modem/drivers/Makefile
 ===================================================================
 --- sl-modem.orig/drivers/Makefile	2025-08-29 08:23:54.093914097 +0200
-+++ sl-modem/drivers/Makefile	2025-08-29 08:25:37.471921363 +0200
-@@ -26,7 +26,30 @@
++++ sl-modem/drivers/Makefile	2025-08-29 15:20:33.399262821 +0200
+@@ -26,7 +26,32 @@
  
  FOUND_CLASS_SIMPLE := $(shell grep -q 'class_simple_device_add' ${KERNEL_DIR}/include/linux/device.h 2> /dev/null && echo -DFOUND_CLASS_SIMPLE)
  
-+KVER = $(shell uname -r)
-+KMAJ = $(shell echo $(KVER) | \
++ifndef KERNEL_VER
++KERNEL_VER=$(shell uname -r)
++endif
++KMAJ = $(shell echo $(KERNEL_VER) | \
 +sed -e 's/^\([0-9][0-9]*\)\.[0-9][0-9]*\.[0-9][0-9]*.*/\1/')
-+KMIN = $(shell echo $(KVER) | \
++KMIN = $(shell echo $(KERNEL_VER) | \
 +sed -e 's/^[0-9][0-9]*\.\([0-9][0-9]*\)\.[0-9][0-9]*.*/\1/')
-+KREV = $(shell echo $(KVER) | \
++KREV = $(shell echo $(KERNEL_VER) | \
 +sed -e 's/^[0-9][0-9]*\.[0-9][0-9]*\.\([0-9][0-9]*\).*/\1/')
 +
 +kver_ge = $(shell \
@@ -36,7 +38,7 @@ Index: sl-modem/drivers/Makefile
  
  ifdef CONFIG_X86_32
  ARCH64:=0
-@@ -126,7 +149,11 @@
+@@ -126,7 +151,11 @@
  
  %.o: %.c
  	@echo "	doing %.o: %.c"
