@@ -21,3 +21,4 @@ fix-linux-5.4-ftbfs.diff
 fix-linux-6.4-ftbfs.diff
 fix-linux-6.4-semaphore-definition.patch
 fix-linux-6.12-ftbfs.patch
+fix-linux-6.15-ftbfs.diff
