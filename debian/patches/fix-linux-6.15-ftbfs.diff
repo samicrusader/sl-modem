@@ -3,8 +3,8 @@ Author: أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourcef
 Bug-Debian: https://bugs.debian.org/1106710
 Index: sl-modem/drivers/Makefile
 ===================================================================
---- sl-modem.orig/drivers/Makefile	2025-08-29 07:36:14.012349177 +0200
-+++ sl-modem/drivers/Makefile	2025-08-29 07:53:47.489239108 +0200
+--- sl-modem.orig/drivers/Makefile	2025-08-29 08:23:54.093914097 +0200
++++ sl-modem/drivers/Makefile	2025-08-29 08:25:37.471921363 +0200
 @@ -26,7 +26,30 @@
  
  FOUND_CLASS_SIMPLE := $(shell grep -q 'class_simple_device_add' ${KERNEL_DIR}/include/linux/device.h 2> /dev/null && echo -DFOUND_CLASS_SIMPLE)
@@ -36,3 +36,15 @@ Index: sl-modem/drivers/Makefile
  
  ifdef CONFIG_X86_32
  ARCH64:=0
+@@ -126,7 +149,11 @@
+ 
+ %.o: %.c
+ 	@echo "	doing %.o: %.c"
++ifeq ($(call kver_ge,6,15,0),1)
++	$(CC) $(CFLAGS) $(ccflags-y) $(CFLAGS_$@) -o $@ -c $<
++else
+ 	$(CC) $(CFLAGS) $(EXTRA_CFLAGS) $(CFLAGS_$@) -o $@ -c $<
++endif
+ 
+ else
+ 
